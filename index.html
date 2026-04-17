@@ -5,76 +5,99 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>チーム掲示板</title>
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: -apple-system, BlinkMacSystemFont, 'Hiragino Sans', sans-serif; background: #f5f5f0; color: #1a1a1a; }
-  .app { max-width: 700px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Hiragino Sans', sans-serif; background: #f5f5f0; color: #1a1a1a; }
+.app { max-width: 700px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
 
-  /* Header */
-  .hdr { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; }
-  .hdr-l { display: flex; align-items: center; gap: 10px; }
-  .logo { width: 36px; height: 36px; background: #5340c0; border-radius: 9px; display: flex; align-items: center; justify-content: center; }
-  .logo svg { fill: white; }
-  .app-ttl { font-size: 20px; font-weight: 600; }
-  .ubadge { background: #fee2e2; color: #b91c1c; font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 20px; display: none; }
-  .post-btn { background: #5340c0; color: white; border: none; border-radius: 9px; padding: 9px 18px; font-size: 14px; font-weight: 600; cursor: pointer; }
-  .post-btn:hover { background: #4330a8; }
+.hdr { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; }
+.hdr-l { display: flex; align-items: center; gap: 10px; }
+.logo { width: 36px; height: 36px; background: #5340c0; border-radius: 9px; display: flex; align-items: center; justify-content: center; }
+.logo svg { fill: white; }
+.app-ttl { font-size: 20px; font-weight: 600; }
+.ubadge { background: #fee2e2; color: #b91c1c; font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 20px; display: none; }
+.hdr-r { display: flex; gap: 8px; align-items: center; }
+.notif-btn { background: white; border: 1px solid #e5e5e5; border-radius: 9px; padding: 8px 14px; font-size: 13px; color: #666; cursor: pointer; }
+.notif-btn.on { background: #ede9fe; border-color: #5340c0; color: #5340c0; font-weight: 600; }
+.post-btn { background: #5340c0; color: white; border: none; border-radius: 9px; padding: 9px 18px; font-size: 14px; font-weight: 600; cursor: pointer; }
+.post-btn:hover { background: #4330a8; }
 
-  /* Name prompt */
-  .name-bar { background: white; border: 1px solid #e5e5e5; border-radius: 12px; padding: 0.9rem 1.25rem; margin-bottom: 1.25rem; display: flex; align-items: center; gap: 10px; }
-  .name-bar label { font-size: 13px; color: #666; white-space: nowrap; }
-  .name-bar input { flex: 1; background: #f8f8f6; border: 1px solid #e5e5e5; border-radius: 8px; padding: 7px 11px; font-size: 14px; font-family: inherit; color: #1a1a1a; }
-  .name-bar input:focus { outline: none; border-color: #5340c0; }
+.name-bar { background: white; border: 1px solid #e5e5e5; border-radius: 12px; padding: 0.9rem 1.25rem; margin-bottom: 1.25rem; display: flex; align-items: center; gap: 10px; }
+.name-bar label { font-size: 13px; color: #666; white-space: nowrap; }
+.name-bar input { flex: 1; background: #f8f8f6; border: 1px solid #e5e5e5; border-radius: 8px; padding: 7px 11px; font-size: 14px; font-family: inherit; color: #1a1a1a; }
+.name-bar input:focus { outline: none; border-color: #5340c0; }
 
-  /* Compose */
-  .compose { background: white; border: 1px solid #e5e5e5; border-radius: 14px; padding: 1.25rem; margin-bottom: 1.25rem; display: none; }
-  .compose.open { display: block; }
-  .compose input[type=text], .compose textarea {
-    width: 100%; background: #f8f8f6; border: 1px solid #e5e5e5; border-radius: 9px;
-    padding: 10px 13px; font-size: 14px; color: #1a1a1a; font-family: inherit; margin-bottom: 10px;
-  }
-  .compose input[type=text]:focus, .compose textarea:focus { outline: none; border-color: #5340c0; }
-  .compose textarea { height: 80px; resize: none; }
-  .compose-ft { display: flex; align-items: center; justify-content: space-between; }
-  .cat-sel { background: #f8f8f6; border: 1px solid #e5e5e5; border-radius: 9px; padding: 7px 11px; font-size: 13px; color: #555; font-family: inherit; cursor: pointer; }
-  .compose-acts { display: flex; gap: 8px; }
-  .cancel-btn { background: transparent; border: 1px solid #ddd; border-radius: 9px; padding: 7px 15px; font-size: 13px; color: #666; cursor: pointer; }
-  .send-btn { background: #5340c0; color: white; border: none; border-radius: 9px; padding: 7px 18px; font-size: 13px; font-weight: 600; cursor: pointer; }
-  .send-btn:hover { background: #4330a8; }
-  .send-btn:disabled { background: #bbb; cursor: not-allowed; }
+.compose { background: white; border: 1px solid #e5e5e5; border-radius: 14px; padding: 1.25rem; margin-bottom: 1.25rem; display: none; }
+.compose.open { display: block; }
+.compose input[type=text], .compose textarea { width: 100%; background: #f8f8f6; border: 1px solid #e5e5e5; border-radius: 9px; padding: 10px 13px; font-size: 14px; color: #1a1a1a; font-family: inherit; margin-bottom: 10px; }
+.compose input[type=text]:focus, .compose textarea:focus { outline: none; border-color: #5340c0; }
+.compose textarea { height: 80px; resize: none; }
+.compose-ft { display: flex; align-items: center; justify-content: space-between; }
+.cat-sel { background: #f8f8f6; border: 1px solid #e5e5e5; border-radius: 9px; padding: 7px 11px; font-size: 13px; color: #555; font-family: inherit; cursor: pointer; }
+.compose-acts { display: flex; gap: 8px; }
+.cancel-btn { background: transparent; border: 1px solid #ddd; border-radius: 9px; padding: 7px 15px; font-size: 13px; color: #666; cursor: pointer; }
+.send-btn { background: #5340c0; color: white; border: none; border-radius: 9px; padding: 7px 18px; font-size: 13px; font-weight: 600; cursor: pointer; }
+.send-btn:hover { background: #4330a8; }
+.send-btn:disabled { background: #bbb; cursor: not-allowed; }
 
-  /* Filters */
-  .filters { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 1.1rem; }
-  .f-btn { background: white; border: 1px solid #e5e5e5; border-radius: 20px; padding: 5px 15px; font-size: 13px; color: #666; cursor: pointer; font-family: inherit; }
-  .f-btn.on { background: #5340c0; border-color: #5340c0; color: white; font-weight: 600; }
-  .f-btn:hover:not(.on) { border-color: #bbb; }
+.filters { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 1.1rem; }
+.f-btn { background: white; border: 1px solid #e5e5e5; border-radius: 20px; padding: 5px 15px; font-size: 13px; color: #666; cursor: pointer; font-family: inherit; }
+.f-btn.on { background: #5340c0; border-color: #5340c0; color: white; font-weight: 600; }
+.f-btn:hover:not(.on) { border-color: #bbb; }
 
-  /* Cards */
-  .card { background: white; border: 1px solid #e5e5e5; border-radius: 14px; padding: 1.1rem 1.25rem; margin-bottom: 10px; }
-  .card.unread { border-left: 4px solid #5340c0; }
-  .card:hover { box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
-  .card-meta { display: flex; align-items: center; gap: 8px; margin-bottom: 7px; flex-wrap: wrap; }
-  .av { width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; flex-shrink: 0; }
-  .auth { font-size: 13px; font-weight: 600; }
-  .cb { font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 20px; }
-  .ci { background: #dbeafe; color: #1d4ed8; }
-  .ca { background: #fee2e2; color: #b91c1c; }
-  .ce { background: #d1fae5; color: #065f46; }
-  .co { background: #f3f4f6; color: #4b5563; }
-  .ctime { font-size: 12px; color: #9ca3af; margin-left: auto; }
-  .ctitle { font-size: 15px; font-weight: 600; margin-bottom: 5px; }
-  .cbody { font-size: 13px; color: #555; line-height: 1.65; margin-bottom: 12px; }
-  .card-ft { display: flex; align-items: center; gap: 8px; }
-  .r-btn { background: transparent; border: 1px solid #e5e5e5; border-radius: 20px; padding: 5px 16px; font-size: 12px; color: #666; cursor: pointer; font-family: inherit; }
-  .r-btn:hover { border-color: #5340c0; color: #5340c0; }
-  .r-btn.done { background: #d1fae5; border-color: transparent; color: #065f46; font-weight: 600; }
-  .rcnt { font-size: 12px; color: #9ca3af; margin-left: auto; }
-  .progress { height: 4px; background: #f0f0f0; border-radius: 4px; margin-top: 10px; overflow: hidden; }
-  .progress-bar { height: 100%; background: #5340c0; border-radius: 4px; transition: width 0.3s; }
+/* Cards */
+.card { background: white; border: 1px solid #e5e5e5; border-radius: 14px; padding: 1.1rem 1.25rem; margin-bottom: 10px; }
+.card.unread { border-left: 4px solid #5340c0; }
+.card:hover { box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
+.card-meta { display: flex; align-items: center; gap: 8px; margin-bottom: 7px; flex-wrap: wrap; }
+.av { width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; flex-shrink: 0; }
+.auth { font-size: 13px; font-weight: 600; }
+.cb { font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 20px; }
+.ci { background: #dbeafe; color: #1d4ed8; }
+.ca { background: #fee2e2; color: #b91c1c; }
+.ce { background: #d1fae5; color: #065f46; }
+.co { background: #f3f4f6; color: #4b5563; }
+.ctime { font-size: 12px; color: #9ca3af; margin-left: auto; }
+.del-btn { background: transparent; border: none; color: #ddd; font-size: 16px; cursor: pointer; padding: 2px 4px; line-height: 1; }
+.del-btn:hover { color: #b91c1c; }
+.ctitle { font-size: 15px; font-weight: 600; margin-bottom: 5px; }
+.cbody { font-size: 13px; color: #555; line-height: 1.65; margin-bottom: 12px; }
 
-  .loading { text-align: center; padding: 3rem; color: #aaa; font-size: 14px; }
-  .empty { text-align: center; padding: 3rem 1rem; color: #aaa; font-size: 14px; }
-  .status { font-size: 12px; color: #aaa; text-align: right; margin-bottom: 0.5rem; }
-  .status.connected { color: #065f46; }
+/* Reactions */
+.reactions { display: flex; gap: 6px; margin-bottom: 10px; flex-wrap: wrap; }
+.react-btn { background: #f8f8f6; border: 1px solid #e5e5e5; border-radius: 20px; padding: 4px 12px; font-size: 13px; cursor: pointer; display: flex; align-items: center; gap: 4px; font-family: inherit; }
+.react-btn:hover { border-color: #5340c0; }
+.react-btn.reacted { background: #ede9fe; border-color: #5340c0; color: #5340c0; font-weight: 600; }
+.react-count { font-size: 12px; color: #666; }
+
+.card-ft { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+.r-btn { background: transparent; border: 1px solid #e5e5e5; border-radius: 20px; padding: 5px 16px; font-size: 12px; color: #666; cursor: pointer; font-family: inherit; }
+.r-btn:hover { border-color: #5340c0; color: #5340c0; }
+.r-btn.done { background: #d1fae5; border-color: transparent; color: #065f46; font-weight: 600; }
+.rcnt { font-size: 12px; color: #9ca3af; margin-left: auto; }
+.progress { height: 4px; background: #f0f0f0; border-radius: 4px; margin-bottom: 12px; overflow: hidden; }
+.progress-bar { height: 100%; background: #5340c0; border-radius: 4px; transition: width 0.3s; }
+
+/* Comments */
+.comments-section { border-top: 1px solid #f0f0f0; padding-top: 10px; }
+.comment-list { margin-bottom: 8px; }
+.comment { display: flex; gap: 8px; margin-bottom: 8px; align-items: flex-start; }
+.comment .av { width: 24px; height: 24px; font-size: 9px; flex-shrink: 0; }
+.comment-bubble { background: #f8f8f6; border-radius: 10px; padding: 7px 11px; flex: 1; }
+.comment-author { font-size: 11px; font-weight: 600; color: #555; margin-bottom: 2px; }
+.comment-body { font-size: 13px; color: #333; line-height: 1.5; }
+.comment-time { font-size: 11px; color: #bbb; margin-top: 2px; }
+.comment-input-row { display: flex; gap: 8px; align-items: center; }
+.comment-input { flex: 1; background: #f8f8f6; border: 1px solid #e5e5e5; border-radius: 20px; padding: 7px 14px; font-size: 13px; font-family: inherit; color: #1a1a1a; }
+.comment-input:focus { outline: none; border-color: #5340c0; }
+.comment-send { background: #5340c0; color: white; border: none; border-radius: 20px; padding: 7px 14px; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.comment-send:hover { background: #4330a8; }
+.toggle-comments { background: transparent; border: none; font-size: 12px; color: #9ca3af; cursor: pointer; padding: 0; margin-bottom: 8px; }
+.toggle-comments:hover { color: #5340c0; }
+
+.loading { text-align: center; padding: 3rem; color: #aaa; font-size: 14px; }
+.empty { text-align: center; padding: 3rem 1rem; color: #aaa; font-size: 14px; }
+.status { font-size: 12px; color: #aaa; text-align: right; margin-bottom: 0.5rem; }
+.status.connected { color: #065f46; }
 </style>
 </head>
 <body>
@@ -87,7 +110,10 @@
       <span class="app-ttl">チーム掲示板</span>
       <span class="ubadge" id="ubadge"></span>
     </div>
-    <button class="post-btn" onclick="toggleC()">＋ 投稿する</button>
+    <div class="hdr-r">
+      <button class="notif-btn" id="notif-btn" onclick="toggleNotif()">🔔 通知オン</button>
+      <button class="post-btn" onclick="toggleC()">＋ 投稿する</button>
+    </div>
   </div>
 
   <div class="name-bar">
@@ -124,14 +150,9 @@
   <div id="list"><div class="loading">読み込み中...</div></div>
 </div>
 
-<!-- Firebase SDK (compat版 — scriptタグで使えるバージョン) -->
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
-
 <script>
-// ==============================
-// Firebase設定（画像から取得）
-// ==============================
 const firebaseConfig = {
   apiKey: "AIzaSyBYgqAKcsxrPksGxKQAIlMlGVV7z7CDpWM",
   authDomain: "information-e0065.firebaseapp.com",
@@ -141,14 +162,10 @@ const firebaseConfig = {
   messagingSenderId: "1029241308152",
   appId: "1:1029241308152:web:364c33c22dc11a4d0a8c0d"
 };
-
 firebase.initializeApp(firebaseConfig);
 const db = firebase.database();
 const postsRef = db.ref('posts');
 
-// ==============================
-// アバターカラー
-// ==============================
 const AV_COLORS = [
   {bg:'#dbeafe',c:'#1d4ed8'},{bg:'#d1fae5',c:'#065f46'},
   {bg:'#fce7f3',c:'#9d174d'},{bg:'#fef3c7',c:'#92400e'},
@@ -157,6 +174,7 @@ const AV_COLORS = [
   {bg:'#f0fdf4',c:'#166534'},
 ];
 const CM = {info:['📢 お知らせ','ci'],alert:['🔴 重要','ca'],event:['🎉 イベント','ce'],other:['📌 その他','co']};
+const REACTIONS = ['👍','❤️','😄'];
 
 function nameToColor(name) {
   let h = 0; for (let c of name) h = (h * 31 + c.charCodeAt(0)) & 0xffff;
@@ -176,35 +194,69 @@ function timeLabel(ts) {
   return new Date(ts).toLocaleDateString('ja-JP',{month:'numeric',day:'numeric'});
 }
 
-// ==============================
-// ローカル既読状態（localStorage）
-// ==============================
-function getReadSet() {
-  try { return new Set(JSON.parse(localStorage.getItem('readPosts') || '[]')); } catch { return new Set(); }
+// 既読
+function getReadSet() { try { return new Set(JSON.parse(localStorage.getItem('readPosts')||'[]')); } catch { return new Set(); } }
+function saveRead(id) { const s=getReadSet(); s.add(id); localStorage.setItem('readPosts',JSON.stringify([...s])); }
+function removeRead(id) { const s=getReadSet(); s.delete(id); localStorage.setItem('readPosts',JSON.stringify([...s])); }
+
+// コメント開閉状態
+const openComments = new Set();
+
+// ========== 通知 ==========
+let notifEnabled = false;
+
+async function toggleNotif() {
+  if (notifEnabled) {
+    notifEnabled = false;
+    localStorage.setItem('notifEnabled', '0');
+    updateNotifBtn();
+    return;
+  }
+  if (!('Notification' in window)) { alert('このブラウザは通知に対応していません'); return; }
+  const perm = await Notification.requestPermission();
+  if (perm === 'granted') {
+    notifEnabled = true;
+    localStorage.setItem('notifEnabled', '1');
+    new Notification('チーム掲示板', { body: '通知が有効になりました！', icon: '' });
+  } else {
+    alert('通知が許可されませんでした。ブラウザの設定から許可してください。');
+  }
+  updateNotifBtn();
 }
-function saveRead(id) {
-  const s = getReadSet(); s.add(id);
-  localStorage.setItem('readPosts', JSON.stringify([...s]));
+function updateNotifBtn() {
+  const btn = document.getElementById('notif-btn');
+  if (notifEnabled) { btn.textContent = '🔔 通知オン'; btn.className = 'notif-btn on'; }
+  else { btn.textContent = '🔕 通知オフ'; btn.className = 'notif-btn'; }
 }
-function removeRead(id) {
-  const s = getReadSet(); s.delete(id);
-  localStorage.setItem('readPosts', JSON.stringify([...s]));
+function sendNotif(title, body) {
+  if (!notifEnabled || Notification.permission !== 'granted') return;
+  new Notification('📌 ' + title, { body, icon: '' });
 }
 
-// ==============================
-// State
-// ==============================
+// 初期化
+if (localStorage.getItem('notifEnabled') === '1' && Notification.permission === 'granted') {
+  notifEnabled = true;
+}
+
+// ========== State ==========
 let allPosts = [];
 let fil = 'all';
+let isFirst = true;
 
-// ==============================
-// Firebase リアルタイム購読
-// ==============================
+// ========== Firebase ==========
 postsRef.orderByChild('ts').on('value', snap => {
+  const prev = allPosts.map(p => p.id);
   allPosts = [];
-  snap.forEach(child => {
-    allPosts.unshift({ id: child.key, ...child.val() });
-  });
+  snap.forEach(child => { allPosts.unshift({ id: child.key, ...child.val() }); });
+
+  // 新着通知（初回ロード除く）
+  if (!isFirst) {
+    allPosts.forEach(p => {
+      if (!prev.includes(p.id)) sendNotif(p.title, p.author + 'が投稿しました');
+    });
+  }
+  isFirst = false;
+
   document.getElementById('status').textContent = '● リアルタイム接続中';
   document.getElementById('status').className = 'status connected';
   render();
@@ -212,16 +264,12 @@ postsRef.orderByChild('ts').on('value', snap => {
   document.getElementById('status').textContent = '接続エラー: ' + err.message;
 });
 
-// ==============================
-// UI
-// ==============================
+// ========== UI ==========
 function setF(f, btn) {
   fil = f;
   document.querySelectorAll('.f-btn').forEach(b => b.classList.remove('on'));
-  btn.classList.add('on');
-  render();
+  btn.classList.add('on'); render();
 }
-
 function toggleC() {
   const el = document.getElementById('compose');
   el.classList.toggle('open');
@@ -234,38 +282,65 @@ async function submit() {
   const body = document.getElementById('nbody').value.trim();
   const cat = document.getElementById('ncat').value;
   if (!title) { alert('タイトルを入力してください'); return; }
-
   const btn = document.getElementById('send-btn');
   btn.disabled = true; btn.textContent = '投稿中...';
-
-  await postsRef.push({ author: name, title, body: body || '', cat, ts: Date.now(), readCount: 0 });
-
+  await postsRef.push({ author: name, title, body: body||'', cat, ts: Date.now(), readCount: 0, reactions: {}, comments: {} });
   document.getElementById('ntitle').value = '';
   document.getElementById('nbody').value = '';
   btn.disabled = false; btn.textContent = '投稿する';
   toggleC();
 }
 
+async function deletePost(id) {
+  if (!confirm('この投稿を削除しますか？')) return;
+  await postsRef.child(id).remove();
+}
+
 async function markRead(id) {
   const readSet = getReadSet();
   const p = allPosts.find(x => x.id === id);
   if (!p) return;
-
   if (readSet.has(id)) {
-    // 未読に戻す
     removeRead(id);
-    const newCount = Math.max(0, (p.readCount || 0) - 1);
-    await postsRef.child(id).update({ readCount: newCount });
+    await postsRef.child(id).update({ readCount: Math.max(0, (p.readCount||0)-1) });
   } else {
-    // 既読にする
     saveRead(id);
-    const newCount = (p.readCount || 0) + 1;
-    await postsRef.child(id).update({ readCount: newCount });
+    await postsRef.child(id).update({ readCount: (p.readCount||0)+1 });
   }
+}
+
+async function toggleReaction(postId, emoji) {
+  const me = document.getElementById('username').value.trim() || '名無し';
+  const p = allPosts.find(x => x.id === postId);
+  if (!p) return;
+  const reactions = p.reactions || {};
+  const users = reactions[emoji] ? Object.values(reactions[emoji]) : [];
+  const myKey = encodeURIComponent(me);
+  if (users.includes(me)) {
+    await postsRef.child(postId).child('reactions').child(emoji).child(myKey).remove();
+  } else {
+    await postsRef.child(postId).child('reactions').child(emoji).child(myKey).set(me);
+  }
+}
+
+async function submitComment(postId) {
+  const me = document.getElementById('username').value.trim() || '名無し';
+  const input = document.getElementById('ci-' + postId);
+  const text = input.value.trim();
+  if (!text) return;
+  input.value = '';
+  await postsRef.child(postId).child('comments').push({ author: me, body: text, ts: Date.now() });
+}
+
+function toggleComments(id) {
+  if (openComments.has(id)) openComments.delete(id);
+  else openComments.add(id);
+  render();
 }
 
 function render() {
   const readSet = getReadSet();
+  const me = document.getElementById('username').value.trim() || '名無し';
   let v = allPosts;
   if (fil === 'unread') v = allPosts.filter(p => !readSet.has(p.id));
   else if (fil !== 'all') v = allPosts.filter(p => p.cat === fil);
@@ -274,6 +349,8 @@ function render() {
   const badge = document.getElementById('ubadge');
   if (unread > 0) { badge.textContent = unread + '件 未読'; badge.style.display = ''; }
   else { badge.style.display = 'none'; }
+
+  updateNotifBtn();
 
   const list = document.getElementById('list');
   if (!v.length) { list.innerHTML = '<div class="empty">該当するお知らせはありません</div>'; return; }
@@ -284,26 +361,67 @@ function render() {
     const ini = initials(p.author || '名無し');
     const [cl, cc] = CM[p.cat] || CM.other;
     const rc = p.readCount || 0;
-    const pct = Math.round((rc / 9) * 100);
-    return `<div class="card${isRead ? '' : ' unread'}">
+    const pct = Math.round((rc/9)*100);
+    const isOwner = p.author === me;
+
+    // Reactions
+    const reactHTML = REACTIONS.map(emoji => {
+      const users = p.reactions && p.reactions[emoji] ? Object.values(p.reactions[emoji]) : [];
+      const reacted = users.includes(me);
+      const count = users.length;
+      return `<button class="react-btn${reacted?' reacted':''}" onclick="toggleReaction('${p.id}','${emoji}')">
+        ${emoji} <span class="react-count">${count > 0 ? count : ''}</span>
+      </button>`;
+    }).join('');
+
+    // Comments
+    const comments = p.comments ? Object.values(p.comments).sort((a,b) => a.ts - b.ts) : [];
+    const commentsOpen = openComments.has(p.id);
+    const commentCount = comments.length;
+    const commentListHTML = commentsOpen ? comments.map(c => {
+      const cav = nameToColor(c.author || '?');
+      return `<div class="comment">
+        <div class="av" style="background:${cav.bg};color:${cav.c}">${initials(c.author||'？')}</div>
+        <div class="comment-bubble">
+          <div class="comment-author">${c.author}</div>
+          <div class="comment-body">${c.body}</div>
+          <div class="comment-time">${timeLabel(c.ts)}</div>
+        </div>
+      </div>`;
+    }).join('') : '';
+
+    return `<div class="card${isRead?'':' unread'}">
 <div class="card-meta">
   <div class="av" style="background:${av.bg};color:${av.c}">${ini}</div>
-  <span class="auth">${p.author || '名無し'}</span>
+  <span class="auth">${p.author||'名無し'}</span>
   <span class="cb ${cc}">${cl}</span>
   <span class="ctime">${timeLabel(p.ts)}</span>
+  ${isOwner ? `<button class="del-btn" onclick="deletePost('${p.id}')" title="削除">✕</button>` : ''}
 </div>
 <div class="ctitle">${p.title}</div>
-<div class="cbody">${p.body || ''}</div>
+<div class="cbody">${p.body||''}</div>
+<div class="reactions">${reactHTML}</div>
 <div class="card-ft">
-  <button class="r-btn${isRead ? ' done' : ''}" onclick="markRead('${p.id}')">${isRead ? '✓ 確認済み' : '確認する'}</button>
+  <button class="r-btn${isRead?' done':''}" onclick="markRead('${p.id}')">${isRead?'✓ 確認済み':'確認する'}</button>
   <span class="rcnt">${rc}/9人 確認済み</span>
 </div>
 <div class="progress"><div class="progress-bar" style="width:${pct}%"></div></div>
+<div class="comments-section">
+  <button class="toggle-comments" onclick="toggleComments('${p.id}')">
+    💬 コメント${commentCount > 0 ? ' (' + commentCount + ')' : ''}　${commentsOpen ? '▲ 閉じる' : '▼ 開く'}
+  </button>
+  ${commentsOpen ? `
+  <div class="comment-list">${commentListHTML}</div>
+  <div class="comment-input-row">
+    <input class="comment-input" id="ci-${p.id}" placeholder="コメントを入力..." onkeydown="if(event.key==='Enter')submitComment('${p.id}')">
+    <button class="comment-send" onclick="submitComment('${p.id}')">送信</button>
+  </div>` : ''}
+</div>
 </div>`;
   }).join('');
 }
 
-// 名前をlocalStorageで保持
+// 名前保持
 const savedName = localStorage.getItem('boardUsername');
 if (savedName) document.getElementById('username').value = savedName;
 document.getElementById('username').addEventListener('change', e => {
